@@ -7,7 +7,6 @@ const convertPasteEl = document.getElementById("convertPaste");
 const saveBtn = document.getElementById("save");
 const statusEl = document.getElementById("status");
 
-// keepAspect が ON のとき height 欄を非活性にする
 function updateHeightField() {
   const keep = keepAspectEl.checked;
   maxHeightEl.disabled = keep;
@@ -16,7 +15,6 @@ function updateHeightField() {
 
 keepAspectEl.addEventListener("change", updateHeightField);
 
-// 保存済み設定を読み込む
 chrome.storage.sync.get(
   { enabled: true, maxWidth: 600, maxHeight: 0, keepAspect: true, convertPaste: false },
   (settings) => {
@@ -29,7 +27,6 @@ chrome.storage.sync.get(
   }
 );
 
-// 保存
 saveBtn.addEventListener("click", () => {
   const maxWidth = parseInt(maxWidthEl.value, 10);
   const maxHeight = parseInt(maxHeightEl.value, 10);
